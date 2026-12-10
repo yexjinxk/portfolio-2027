@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로티움사이언스 CDAMO</title>
+    <link rel="shortcut icon" href="./imgs/favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="57x57" href="./imgs/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="./imgs/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="./imgs/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="./imgs/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="./imgs/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="./imgs/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="./imgs/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="./imgs/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./imgs/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./imgs/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./imgs/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="./imgs/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./imgs/favicon/favicon-16x16.png">
+    <link rel="manifest" href="./imgs/favicon/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="./imgs/favicon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="./css/common.css"><!-- header, footer -->
+    <link rel="stylesheet" href="./css/style.css"><!-- container -->
+</head>
+<body>
+    <header id="header">
+        <h1 class="logo">
+            <img src="./imgs/logo1.png" alt="프로티움사이언스 CDAMO" class="logo-change">
+        </h1>
+        <div class="right-box">
+            <div class="language">
+                <ul>
+                    <li class="on">
+                        <a href="#">KOR</a>
+                    </li>
+                    <li>
+                        <a href="#">ENG</a>
+                    </li>
+                </ul>
+            </div>
+            <a href="#" class="cbtn">
+                <div class="bg">
+                </div>
+                <p class="contact">CONTACT</p>
+            </a>
+            <a href="#" class="gnb_all_menu" role="button" aria-controls="sitemap" aria-expanded="false"><img src="./imgs/menu.png" alt="주요메뉴" /></a>
+            <div class="gnb-area">
+                <div class="gnb-wrap">
+                    <ul class="gnb-nav">
+                        <li class="depth1 on">
+                            <a href="">About us</a>
+                            <div class="dept2-wrap">
+                                <ul class="gnb-depth2">
+                                    <li>CDAMO</li>
+                                    <li>History</li>
+                                    <li>Leadership</li>
+                                    <li>Certification</li>
+                                    <li>Locations</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth1">
+                            <a href="">One-stop CDAMO</a>
+                            <div class="dept2-wrap">
+                                <ul class="gnb-depth2">
+                                    <li>개요</li>
+                                    <li>Strategic Partnership</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth1">
+                            <a href="">Services</a>
+                            <div class="dept2-wrap">
+                                <ul class="gnb-depth2">
+                                    <li>CDO(위탁개발)</li>
+                                    <li>CAO(위탁분석)</li>
+                                    <li>CMO(위탁생산)</li>
+                                    <li>ADC</li>
+                                    <li>Quality Assurance</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth1">
+                            <a href="">Facilities</a>
+                            <div class="dept2-wrap">
+                                <ul class="gnb-depth2">
+                                    <li>분석센터</li>
+                                    <li>공정센터</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth1">
+                            <a href="">People</a>
+                            <div class="dept2-wrap">
+                                <ul class="gnb-depth2">
+                                    <li>Discover Life @ Protium</li>
+                                    <li>Join Our Team</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth1">
+                            <a href="">News & Media</a>
+                            <div class="dept2-wrap">
+                                <ul class="gnb-depth2">
+                                    <li>IR 자료</li>
+                                    <li>Library</li>
+                                    <li>보도자료</li>
+                                    <li>공지사항</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="depth1">
+                            <a href="">Inquiry</a>
+                            <div class="dept2-wrap">
+                                <ul class="gnb-depth2">
+                                    <li>Contact</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- PC 전체 메뉴(사이트맵): 햄버거 버튼으로 열림, 내용은 헤더 GNB(.gnb-nav)에서 js/script.js 가 생성 -->
+    <div class="sitemap" id="sitemap" role="dialog" aria-modal="true" aria-label="전체 메뉴" aria-hidden="true">
+        <button type="button" class="sitemap-close" aria-label="전체 메뉴 닫기">
+            <svg viewBox="0 0 25 25" aria-hidden="true" focusable="false"><g fill="#000"><circle cx="2.5" cy="2.5" r="2.2"/><circle cx="9.5" cy="9" r="2.2"/><circle cx="16" cy="15.5" r="2.2"/><circle cx="22.5" cy="22" r="2.2"/><circle cx="22.5" cy="2.5" r="2.2"/><circle cx="16" cy="9" r="2.2"/><circle cx="9.5" cy="15.5" r="2.2"/><circle cx="2.5" cy="22" r="2.2"/></g></svg>
+        </button>
+        <div class="sitemap-inner"></div>
+    </div>
+    <div class="headbg"></div>
+    <div id="container">
+        <section id="sec1">
+            <h1 class="titlewrap">
+                <div>
+                    <h3>New VALUE</h3>
+                </div>
+                <div>
+                    <h3>CREATION</h3>
+                </div>
+                <div>
+                    <h3>for CLIENT</h3>
+                </div>
+                <div>
+                    <p>고객의 가치를 함께 만들어가는 CDAO 전문기업</p>
+                </div>
+            </h1>
+            <div class="main_visual">
+                <img src="./imgs/section1/main_visual1.jpg" alt="메인화면">
+            </div>
+            <a href="#sec2" aria-label="다음 섹션으로 이동">
+                <div class="btn-scroll">
+                    <img src="./imgs/section1/scroll_visual.png" alt="scroll">
+                </div>
+            </a>
+        </section>
+        <section id="sec2">
+            <div class="conwrap">
+                <div class="titlearea">
+                    <div>
+                        <h3>PRESS & NOTICE</h3>
+                    </div>
+                    <div class="more_btn">
+                        <span>MORE</span>
+                        <i></i>
+                    </div>
+                </div>
+                <div class="cardnews-horizontal">
+                    <ul class="cardnews-wrap">
+                        <li class="cardnews">
+                            <div class="thumb"><img src="./imgs/section2/file1_1723609131g83p7vlj7e.png" alt="경동제약과 바이오의약품 경구제형 개발 협력 (MOU 체결)"></div>
+                            <div class="info">
+                                <div class="con">
+                                    <div class="cate">PRESS</div>
+                                    <div class="date">2024.12.06</div>
+                                </div>
+                                <div class="tit">프로티움사이언스,<br>경동제약과 바이오의약품 경구제형 개발 협력 (MOU 체결)</div>
+                            </div>
+                            <div class="more_btn">
+                                <span>MORE</span>
+                                <i></i>
+                            </div>
+                        </li>
+                        <li class="cardnews2">
+                            <div class="thumb"><img src="./imgs/section2/file1_172050406692z1d924xo.png" alt="KDDF CMC 역량강화교육">
+                            </div>
+                            <div class="info">
+                                <div class="con">
+                                    <div class="cate">PRESS</div>
+                                    <div class="date">2024.11.28</div>
+                                </div>
+                                <div class="tit">[강연] KDDF CMC 역량강화교육<br>강의 진행</div>
+                            </div>
+                            <div class="more_btn">
+                                <span>MORE</span>
+                                <i></i>
+                            </div>
+                        </li>
+                        <li class="cardnews3">
+                            <div class="thumb"><img src="./imgs/section2/file1_1720504039slm1zbxhzh.png" alt="ADC Conference 부스 전시 진행">
+                            </div>
+                            <div class="info">
+                                <div class="con">
+                                    <div class="cate">NOTICE</div>
+                                    <div class="date">2024.11.25</div>
+                                </div>
+                                <div class="tit">[행사] 제2회<br>에임드바이오x삼성서울병원 ADC Conference 부스 전시 진행</div>
+                            </div>
+                            <div class="more_btn">
+                                <span>MORE</span>
+                                <i></i>
+                            </div>
+                        </li>
+                        <li class="cardnews4">
+                            <div class="thumb"><img src="./imgs/section2/file1_1720504108fhutyk9iua.png" alt="Formulation Development 발표">
+                            </div>
+                            <div class="info">
+                                <div class="con">
+                                    <div class="cate">NOTICE</div>
+                                    <div class="date">2024.10.29</div>
+                                </div>
+                                <div class="tit">[세미나] Consideration and Strategies for Formulation Development 발표</div>
+                            </div>
+                            <div class="more_btn">
+                                <span>MORE</span>
+                                <i></i>
+                            </div>
+                        </li>
+                        <li class="cardnews5">
+                            <div class="thumb"><img src="./imgs/section2/file1_1723609131g83p7vlj7e.png" alt="Formulation Development 발표"></div>
+                            <div class="info">
+                                <div class="con">
+                                    <div class="cate">NOTICE</div>
+                                    <div class="date">2024.10.22</div>
+                                </div>
+                                <div class="tit">[세미나] Consideration and Strategies for Formulation Development 발표 진행</div>
+                            </div>
+                            <div class="more_btn">
+                                <span>MORE</span>
+                                <i></i>
+                            </div>
+                        </li>
+                        <li class="cardnews6">
+                            <div class="thumb"><img src="./imgs/section2/file1_172050406692z1d924xo.png" alt="식품의약품안전처 GMP 심사관 교육">
+                            </div>
+                            <div class="info">
+                                <div class="con">
+                                    <div class="cate">PRESS</div>
+                                    <div class="date">2024.09.27</div>
+                                </div>
+                                <div class="tit">식품의약품안전처 GMP<br>심사관 교육</div>
+                            </div>
+                            <div class="more_btn">
+                                <span>MORE</span>
+                                <i></i>
+                            </div>
+                        </li>
+                        <li class="cardnews7">
+                            <div class="thumb"><img src="./imgs/section2/file1_1720504039slm1zbxhzh.png" alt="KDRA 한국의약분석연구회 제17차 워크샵"></div>
+                            <div class="info">
+                                <div class="con">
+                                    <div class="cate">PRESS</div>
+                                    <div class="date">2024.09.26</div>
+                                </div>
+                                <div class="tit">KDRA 한국의약분석연구회 제17차 워크샵 참가 및 연사 발표</div>
+                            </div>
+                            <div class="more_btn">
+                                <span>MORE</span>
+                                <i></i>
+                            </div>
+                        </li>
+                        <li class="cardnews8">
+                            <div class="thumb"><img src="./imgs/section2/file1_1723609131g83p7vlj7e.png" alt="임상검체분석 협약체결">
+                            </div>
+                            <div class="info">
+                                <div class="con">
+                                    <div class="cate">PRESS</div>
+                                    <div class="date">2024.08.13</div>
+                                </div>
+                                <div class="tit">프로티움사이언스,<br>SML메디트리와 임상 검체 분석 업무 협약(MOU)체결</div>
+                            </div>
+                            <div class="more_btn">
+                                <span>MORE</span>
+                                <i></i>
+                            </div>
+                        </li>
+                        <li class="cardnews9">
+                            <div class="thumb"><img src="./imgs/section2/file1_1720504108fhutyk9iua.png" alt="'TU7710' 유럽 임상시험 승인 지원">
+                            </div>
+                            <div class="info">
+                                <div class="con">
+                                    <div class="cate">PRESS</div>
+                                    <div class="date">2024.07.19</div>
+                                </div>
+                                <div class="tit">프로티움사이언스,<BR>티움바이오 혈우병 신약후보 'TU7710' 유럽 임상시험 승인 지원</div>
+                            </div>
+                            <div class="more_btn">
+                                <span>MORE</span>
+                                <i></i>
+                            </div>
+                        </li>
+                        <li class="cardnews10">
+                            <div class="thumb"><img src="./imgs/section2/file1_1725424302odzakeaupc.png" alt="인터비즈 바이오 파트너링 & 투자포럼 2024 참석"></div>
+                            <div class="info">
+                                <div class="con">
+                                    <div class="cate">PRESS</div>
+                                    <div class="date">2024.07.04</div>
+                                </div>
+                                <div class="tit">인터비즈 바이오 파트너링 & 투자포럼 2024 참석 (7/3~7/5)</div>
+                            </div>
+                            <div class="more_btn">
+                                <span>MORE</span>
+                                <i></i>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="control">
+                    <a href="#" class="btn-prev"><img src="./imgs/section2/arrow_left.png" alt="이전"></a>
+                    <a href="#" class="btn-next"><img src="./imgs/section2/arrow_right.png" alt="다음"></a>
+                </div>
+            </div>
+        </section>
+        <section id="sec3">
+            <div class="conwrap">
+                <div class="titlearea">
+                    <div>
+                        <h3>SERVICE</h3>
+                        <p>연구개발의 모든 것, 프로티움 사이언스에서 책임집니다.</p>
+                    </div>
+                    <div class="more_btn">
+                        <span>VIEW MORE</span>
+                        <i></i>
+                    </div>
+                </div>
+                <div class="cardnews-horizontal">
+                    <ul class="cardnews-wrap">
+                        <li class="cardnews">
+                            <div class="thumb"><img src="./imgs/section3/sec2_img1.png" alt="CDO 위탁개발"></div>
+                            <div class="info">
+                                <div>
+                                    <h4 class="tit">
+                                        CDO<br>위탁개발
+                                    </h4>
+                                    <p class="txt">
+                                        혁신적인 바이오의약품 개발을 위한<br>최적의 서비스를 제공합니다.
+                                    </p>
+                                </div>
+                                <div class="more_btn oval">
+                                    <span>MORE</span>
+                                    <i class="ovalarrow"></i>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cardnews2">
+                            <div class="thumb"><img src="./imgs/section3/sec2_img2.png" alt="CMO 위탁개발"></div>
+                            <div class="info">
+                                <div>
+                                    <h4 class="tit">
+                                        CAO<br>위탁분석
+                                    </h4>
+                                    <p class="txt">
+                                        정확하고 신속한 바이오 분석으로 <br>고객의 가치를 높입니다.
+                                    </p>
+                                </div>
+                                <div class="more_btn oval">
+                                    <span>MORE</span>
+                                    <i class="ovalarrow"></i>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cardnews3">
+                            <div class="thumb"><img src="./imgs/section3/sec2_img3.png" alt="CMO 위탁생산"></div>
+                            <div class="info">
+                                <div>
+                                    <h4 class="tit">
+                                        CMO<br>위탁생산
+                                    </h4>
+                                    <p class="txt">
+                                        품질과 안전을 최우선으로 하는<br> 바이오의약품 생산 서비스를 제공합니다.
+                                    </p>
+                                </div>
+                                <div class="more_btn oval">
+                                    <span>MORE</span>
+                                    <i class="ovalarrow"></i>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="control">
+                    <a href="#" class="btn-prev"><img src="./imgs/section3/arrow_left.png" alt="이전"></a>
+                    <a href="#" class="btn-next"><img src="./imgs/section3/arrow_right.png" alt="다음"></a>
+                </div>
+            </div>
+        </section>
+        <section id="sec4">
+            <div class="conwrap">
+                <div class="titlearea">
+                    <div>
+                        <h3>FACILITIES</h3>
+                    </div>
+                    <div class="more_btn">
+                        <span>VIEW MORE</span>
+                        <i></i>
+                    </div>
+                </div>
+                <div class="cardnews-horizontal">
+                    <ul class="cardnews-wrap">
+                        <li class="cardnews1">
+                            <div>
+                                <h4 class="tit">공정센터</h4>
+                                <p class="txt">최신 분석 기술을 도입하여 정확하고<br>신뢰성 있는 결과를 제공합니다.</p>
+                                <div class="more_btn oval">
+                                    <span>MORE</span>
+                                    <i class="ovalarrow"></i>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="cardnews2">
+                            <div>
+                                <h4 class="tit">분석센터</h4>
+                                <p class="txt">다양한 분야의 분석 기술을 보유하고 있어 고객의 요구에 맞는<br> 맞춤형 분석 서비스를 제공합니다.</p>
+                                <div class="more_btn oval">
+                                    <span>MORE</span>
+                                    <i class="ovalarrow"></i>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="control">
+                    <a href="#" class="btn-prev wh"><img src="./imgs/section4/arrow_left.png" alt="이전"></a>
+                    <a href="#" class="btn-next wh"><img src="./imgs/section4/arrow_right.png" alt="다음"></a>
+                </div>
+            </div>
+        </section>
+        <section id="sec5">
+            <div class="media">
+                <div class="background"></div>
+                <div class="titlearea">
+                    <div>
+                        <h3 class="tit">MEDIA</h3>
+                        <p class="txt">연구개발을 위한 최적의 환경을<br>제공하는 프로티움 사이언스</p>
+                    </div>
+                    <div class="btn-wrap">
+                        <div class="play_btn">
+                            <img src="./imgs/section5/playbtn.png" alt="재생아이콘">
+                        </div>
+                        <div class="more_btn">
+                            <span>MORE</span>
+                            <i></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="brochure">
+                <div class="bg"></div>
+                <div class="titlearea">
+                    <div>
+                        <h3 class="tit">BROCHURE</h3>
+                        <p class="txt">혁신적인 바이오의약품 개발을<br>선도하는 프로티움 사이언스</p>
+                    </div>
+                    <div class="btn-wrap">
+                        <div class="book_btn">
+                            <img src="./imgs/section5/brochure_icon.png" alt="브로셔아이콘">
+                        </div>
+                        <div class="more_btn">
+                            <span>MORE</span>
+                            <i></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="sec6">
+            <div class="titlearea">
+                <div>
+                    <p>CONTACT US</p>
+                    <h3>WE ARE<br class="pcbr">PROTIUM SCIENCE</h3>
+                    <span>프로티움 사이언스는 다양한 비지니스 제휴문의를 기다립니다.</span>
+                </div>
+                <div class="btn_area">
+                    <div class="contact">
+                        <p>CONTACT</p>
+                        <i class="arrow"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer id="footer">
+            <div class="foot_wrap">
+                <div class="top">
+                    <h1>
+                        <img src="./imgs/logo1.png" alt="로고">
+                    </h1>
+                    <a href="#" class="cbtn">
+                        <div class="bg"></div>
+                        <div class="contact">
+                            <p>CONTACT</p>
+                            <i></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="middle">
+                    <div class="info">
+                        <div>
+                            <dl>
+                                <dt>주소</dt>
+                                <dd>
+                                    <div class="adress">
+                                        <p>공정센터(본사)</p>
+                                        <span>경기도 성남시 대왕판교로 660, 유스페이스1 A동 908호, 910호</span>
+                                    </div>
+                                    <div class="adress">
+                                        <p>분석센터</p>
+                                        <span>경기도 성남시 수정구 창업로 40번길 30, 6층 601호~615호 (시흥동, 판교IT센터)</span>
+                                    </div>
+                                </dd>
+                            </dl>
+                            <dl>
+                                <dt>E-MAIL</dt>
+                                <dd>contact@protiumscience.com</dd>
+                            </dl>
+                        </div>
+                        <div>
+                            <dl>
+                                <dt>Tel</dt>
+                                <dd>031-606-9000</dd>
+                            </dl>
+                            <dl>
+                                <dt>Fax</dt>
+                                <dd>031-627-9400</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                <div class="bottom">
+                    <div class="copyright">Copyright ⓒ 2024 Protium Science. All Right Reserved</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>
