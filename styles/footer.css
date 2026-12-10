@@ -1,0 +1,174 @@
+@charset "utf-8";
+
+/* *** footer *** */
+/* 내용이 짧은 페이지에서도 푸터가 화면 맨 아래에 붙도록 */
+body {
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    margin:0;
+}
+#footer {
+    margin-top:auto;
+    border-top:1px solid #DDDDDD;
+    background-color:#fff;
+    font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size:13px;
+    font-weight:400;
+    line-height:21px;
+    letter-spacing:-0.02em;
+}
+#footer .footer_inner {
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+    box-sizing:border-box;
+    width:100%;
+    max-width:1920px;
+    margin-inline:auto;
+    padding:30px 40px 29px;
+}
+#footer p,
+#footer dl,
+#footer dd {
+    margin:0;
+}
+#footer a {
+    color:inherit;
+    text-decoration:none;
+}
+#footer a:hover {
+    text-decoration:underline;
+}
+
+#footer .ft_intro {
+    color:#484848;
+}
+#footer .ft_work {
+    display:grid;
+    grid-template-columns:77px 1fr;
+    margin-top:24px;
+}
+#footer .ft_work dt {
+    font-weight:600;
+    color:#5F5F5F;
+}
+#footer .ft_work dd {
+    color:#969696;
+}
+
+#footer .ft_right {
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    align-items:flex-end;
+    text-align:right;
+}
+#footer .ft_contact {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    column-gap:21px;
+    font-style:normal;
+    color:#1A1A1A;
+}
+#footer .ft_bar {
+    margin:0 5px;
+}
+#footer .ft_dot {
+    display:none; /* 모바일에서만 표시 */
+}
+#footer .ft_notice {
+    color:#484848;
+}
+#footer .ft_copyright {
+    margin-top:10px;
+    color:#1A1A1A;
+}
+
+/* 태블릿 */
+@media (max-width:1023px) {
+    #footer .footer_inner {
+        flex-direction:column;
+        gap:32px;
+        padding-inline:clamp(16px, 3.9vw, 40px);
+    }
+    #footer .ft_right {
+        align-items:flex-start;
+        text-align:left;
+        gap:24px;
+    }
+    #footer .ft_contact {
+        justify-content:flex-start;
+    }
+}
+/* *** 모바일: 연락처 → 소개 → 업무 영역 → 저작권 순서 *** */
+@media (max-width:767px) {
+    #footer {
+        border-top:0; /* 화면 전체 너비 선 대신 여백 안쪽 구분선 사용 */
+    }
+    #footer .footer_inner {
+        gap:0;
+        padding:0 clamp(16px, 3.9vw, 40px) 40px;
+    }
+    /* 묶음을 풀어 order 로 순서만 다시 배치 */
+    #footer .ft_left,
+    #footer .ft_right {
+        display:contents;
+    }
+    #footer .ft_contact  { order:1; }
+    #footer .ft_intro    { order:2; }
+    #footer .ft_work     { order:3; }
+    #footer .ft_copy     { order:4; }
+
+    #footer .ft_contact {
+        flex-wrap:wrap;
+        align-items:center;
+        column-gap:0;
+        padding:16px 0;
+        border-top:1px solid #DDDDDD;
+        border-bottom:1px solid #DDDDDD;
+    }
+    #footer .ft_dot {
+        display:inline;
+        margin:0 12px;
+        color:#969696;
+    }
+
+    #footer .ft_intro {
+        margin-top:24px;
+        text-align:left;
+    }
+
+    #footer .ft_work {
+        grid-template-columns:max-content minmax(0, 1fr);
+        column-gap:14px;
+        row-gap:4px;
+        margin-top:20px;
+        font-size:12px;
+        line-height:19px;
+    }
+    #footer .ft_work dt {
+        color:#5F5F5F;
+    }
+    #footer .ft_work dd {
+        color:#969696;
+    }
+
+    #footer .ft_copy {
+        margin-top:24px;
+        padding-bottom:20px;
+        border-bottom:1px solid #DDDDDD;
+        text-align:left;
+    }
+
+    #footer .ft_intro br,
+    #footer .ft_notice br {
+        display:none;
+    }
+    #footer .ft_intro,
+    #footer .ft_notice,
+    #footer .ft_work dd {
+        word-break:keep-all;
+    }
+}

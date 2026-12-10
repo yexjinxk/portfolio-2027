@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="57x57" href="imgs/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="imgs/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="imgs/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="imgs/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="imgs/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="imgs/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="imgs/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="imgs/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="imgs/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="imgs/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="imgs/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="imgs/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="imgs/favicon/favicon-16x16.png">
+    <link rel="manifest" href="imgs/favicon/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="imgs/favicon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="shortcut icon" href="imgs/favicon/favicon2.png">
+    <title>CONTACT | 김예진-2027 포트폴리오</title>
+    <link rel="stylesheet" href="styles/header.css">
+    <link rel="stylesheet" href="styles/footer.css">
+    <link rel="stylesheet" href="styles/contact.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="scripts/header.js"></script>
+    <script src="scripts/footer.js"></script>
+    <script src="scripts/contact.js"></script>
+</head>
+<body data-page="contact">
+    <!-- 마크업은 scripts/header.js 에서 생성 -->
+    <header id="header"></header>
+
+    <main id="contact_page">
+        <div class="contact_inner">
+            <div class="contact_body">
+                <h2 class="blind">CONTACT</h2>
+                <div class="contact_info">
+                    <dl>
+                        <div class="info_item">
+                            <dt>Location</dt>
+                            <dd>서울특별시 서대문구 북아현로 거주</dd>
+                        </div>
+                        <div class="info_item">
+                            <dt>E-mail</dt>
+                            <dd><a href="mailto:yejin8820@naver.com">yejin8820@naver.com</a></dd>
+                        </div>
+                        <div class="info_item">
+                            <dt>Phone</dt>
+                            <dd><a href="tel:01051538820">010-5153-8820</a></dd>
+                        </div>
+                    </dl>
+                    <!-- href 는 scripts/header.js 의 resumePdfUrl 이 있을 때만 scripts/contact.js 에서 추가 -->
+                    <a class="btn_resume">이력서 보기</a>
+                </div>
+                <div class="contact_touch">
+                    <p class="touch_desc">함께 일할 웹 디자이너를 찾고 계신가요?</p>
+                    <a class="touch_link" href="mailto:yejin8820@naver.com" aria-label="GET IN TOUCH — 이메일 보내기">
+                        <span class="touch_tit">GET IN TOUCH</span>
+                        <svg class="touch_arrow" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+                            <path d="M4 52 L50 6 M16 6 H50 V40" fill="none" stroke="currentColor" stroke-width="6"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 마크업은 scripts/footer.js 에서 생성 -->
+    <footer id="footer"></footer>
+</body>
+</html>

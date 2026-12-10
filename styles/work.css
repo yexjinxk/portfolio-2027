@@ -1,0 +1,652 @@
+@charset "utf-8";
+
+/* *** work *** */
+body {
+    margin:0;
+}
+.blind {
+    position:absolute;
+    width:1px; height:1px;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+}
+
+#work {
+    font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+#work .work_inner {
+    box-sizing:border-box;
+    width:100%;
+    max-width:1920px;
+    margin-inline:auto;
+    padding:calc(62px + 80px) 40px 0;
+}
+
+/* 하위 카테고리 */
+#work .work_category {
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr)); /* minmax(0, …): 내용 길이와 상관없이 정확히 1/4 */
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+#work .work_category li {
+    min-width:0;
+}
+#work .work_category button {
+    position:relative;
+    display:block;
+    box-sizing:border-box;
+    width:100%;
+    height:100%;
+    margin:0;
+    padding:13px 8px 0;
+    border:0;
+    background:none;
+    font-family:inherit;
+    text-align:center;
+    color:#969696;
+    cursor:pointer;
+}
+#work .work_category button::before,
+#work .work_category button::after {
+    content:"";
+    position:absolute;
+    left:0; top:0;
+    width:100%;
+}
+#work .work_category button::before {
+    height:1px;
+    background-color:#D9D9D9;
+}
+#work .work_category button::after {
+    height:3px;
+    background-color:#1A1A1A;
+    opacity:0;
+}
+#work .work_category button.active {
+    color:#1A1A1A;
+}
+#work .work_category button.active::after {
+    opacity:1;
+}
+#work .work_category button:focus-visible {
+    outline:2px solid #1A1A1A;
+    outline-offset:4px;
+}
+#work .work_category .en {
+    display:block;
+    font-size:17.6px;
+    font-weight:500;
+    line-height:1.55;
+    letter-spacing:-0.35px;
+}
+#work .work_category .ko {
+    display:block;
+    font-size:12px;
+    font-weight:400;
+    line-height:15px;
+    letter-spacing:-0.35px;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+}
+
+#work .work_pdf {
+    display:flex;
+    justify-content:flex-end;
+    margin-top:40px;
+}
+#work .btn_pdf {
+    box-sizing:border-box;
+    margin:0;
+    padding:8px 30px;
+    border:1px solid #898989;
+    border-radius:4px;
+    background:none;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:400;
+    line-height:16px; /* 글자 영역 높이와 같게 → 테두리까지 정확히 상하 8px */
+    color:#1A1A1A;
+    white-space:nowrap;
+    cursor:pointer;
+}
+#work .btn_pdf:hover {
+    border-color:#1A1A1A;
+}
+#work .btn_pdf:focus-visible {
+    outline:2px solid #1A1A1A;
+    outline-offset:3px;
+}
+
+#work .work_thumb {
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    width:calc(100% * 2 / 3);
+    column-gap:clamp(7px, 1.111vw, 21px);
+    row-gap:clamp(24px, 2.778vw, 53px);
+    margin:20px auto 0;
+    padding:0 0 200px; /* 푸터 앞 여백을 padding 으로 두어 그리드를 숨기면 함께 사라지게 */
+    list-style:none;
+}
+#work .work_thumb[hidden] {
+    display:none;
+}
+#work .work_thumb li {
+    min-width:0;
+}
+#work .work_thumb .thumb_btn,
+#work .work_thumb .visual_btn {
+    position:relative;
+    display:block;
+    overflow:hidden;
+    width:100%;
+    margin:0;
+    padding:0;
+    border:0;
+    background:none;
+    cursor:pointer;
+}
+#work .work_thumb .thumb_btn:focus-visible,
+#work .work_thumb .visual_btn:focus-visible {
+    outline:2px solid #1A1A1A;
+    outline-offset:3px;
+}
+#work .work_thumb .thumb_btn > img,
+#work .work_thumb .visual_btn > img {
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:875 / 1313; /* 이미지 로딩 전에도 자리 확보 */
+    object-fit:cover;
+}
+#work .work_thumb .thumb_preview {
+    position:absolute;
+    left:0; top:0;
+    display:none;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background-color:#f1f1f1;
+    pointer-events:none; /* 클릭은 아래 썸네일 버튼으로 */
+}
+#work .work_thumb .thumb_btn.is_preview .thumb_preview {
+    display:block;
+}
+#work .work_thumb .thumb_preview_track {
+    display:block;
+    will-change:transform;
+}
+#work .work_thumb .thumb_preview_track img {
+    display:block;
+    width:100%;
+    height:auto;
+}
+#work .work_thumb_visual {
+    row-gap:clamp(7px, 1.111vw, 21px); /* Visual: 세로 간격 = 가로 간격 */
+}
+/* Promotion 원본 비율(874×1102) — 상세페이지 비율로 자르면 좌우가 잘림 */
+#work .work_thumb_promo .thumb_btn > img {
+    aspect-ratio:874 / 1102;
+}
+
+#work .work_thumb .thumb_tit {
+    margin:16px 0 0;
+    font-size:17.6px;
+    font-weight:500;
+    line-height:1.3;
+    letter-spacing:-0.35px;
+    color:#1A1A1A;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+}
+#work .work_thumb .thumb_cate {
+    margin:6.5px 0 0;
+    font-size:13px;
+    font-weight:400;
+    line-height:1.3;
+    letter-spacing:-0.35px;
+    color:#969696;
+}
+
+/* *** Website 탭 *** */
+#work .work_web {
+    width:calc(100% * 2 / 3);
+    /* 버튼 줄 높이(34px)만큼 올려 첫 섹션 제목을 공통 PDF 버튼과 같은 줄에 둠 → 탭을 바꿔도 버튼 위치 고정 */
+    margin:-34px auto 0;
+    padding:0 0 200px;
+}
+#work .work_web[hidden] {
+    display:none;
+}
+#work .web_section + .web_section {
+    margin-top:clamp(48px, 5.556vw, 107px);
+}
+#work .web_head {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px 16px;
+    min-height:34px; /* PDF 버튼 높이 — 버튼이 없는 섹션도 제목 위치 동일 */
+    margin-bottom:20px;
+}
+#work .web_tit {
+    margin:0;
+    font-size:17.6px;
+    font-weight:600;
+    line-height:1.3;
+    letter-spacing:-0.35px;
+    color:#1A1A1A;
+}
+#work .web_list {
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    column-gap:clamp(7px, 1.111vw, 21px);
+    row-gap:clamp(24px, 2.778vw, 53px);
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+#work .web_list li {
+    min-width:0;
+}
+/* 프레임 비율은 고정, 이미지는 원본 비율로 넘쳐 잘림 (호버 시 이미지만 이동 — scripts/work.js) */
+#work .web_btn {
+    display:block;
+    overflow:hidden;
+    width:100%;
+    aspect-ratio:1.9 / 1;
+    margin:0;
+    padding:0;
+    border:0;
+    background-color:#f1f1f1;
+    text-decoration:none;
+    cursor:pointer;
+}
+#work .web_btn:focus-visible {
+    outline:2px solid #1A1A1A;
+    outline-offset:3px;
+}
+#work .web_btn img {
+    display:block;
+    width:100%;
+    height:auto;
+    will-change:transform;
+}
+/* 세로형 화면(키오스크): 잘리지 않게 전체 표시, 호버 스크롤 없음 */
+#work .web_btn.is_contain img {
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+}
+#work .web_info {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px 12px;
+    margin-top:16px; /* 썸네일 하단 ~ 프로젝트명 (다른 탭과 동일) */
+}
+#work .web_name {
+    flex:1 1 160px; /* 이보다 좁아지면 배지를 다음 줄로 */
+    min-width:0;
+    margin:0;
+    font-size:17.6px;
+    font-weight:500;
+    line-height:1.3;
+    letter-spacing:-0.35px;
+    color:#1A1A1A;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+}
+#work .web_desc strong {
+    font-weight:600;
+}
+#work .web_badge {
+    flex:none;
+    padding:4px 12px;
+    border:1px solid #898989;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:400;
+    line-height:15px;
+    letter-spacing:-0.35px;
+    color:#1A1A1A;
+    white-space:nowrap;
+}
+#work .web_desc {
+    margin:6.5px 0 0;
+    overflow-wrap:anywhere;
+    font-size:13px;
+    font-weight:400;
+    line-height:1.3;
+    letter-spacing:-0.35px;
+    color:#969696;
+    word-break:keep-all;
+}
+
+/* *** 이전 디자인 포트폴리오 PDF 모달 *** */
+/* 딤드 배경·가운데 배치·X 버튼은 상세·Visual 모달과 공유 */
+#portfolio_pdf_modal .modal-backdrop,
+#product_detail_modal .modal-backdrop,
+#visual_modal .modal-backdrop {
+    display:none;
+    position:fixed;
+    left:0; top:0;
+    z-index:100;
+    width:100%;
+    height:100%;
+    background-color:rgba(0, 0, 0, 0.7);
+}
+#portfolio_pdf_modal .modal-components,
+#product_detail_modal .modal-components,
+#visual_modal .modal-components {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    height:100dvh;
+}
+#portfolio_pdf_modal .contents {
+    position:relative;
+    box-sizing:border-box;
+    width:100%;
+    max-width:1440px;
+    height:150vh;
+    max-height:calc(100vh - 60px);
+    max-height:calc(100dvh - 60px);
+    padding:20px 20px 20px 25px;
+    border-radius:30px;
+    background-color:#f1f1f1;
+    overflow:hidden;
+}
+#portfolio_pdf_modal .img-mask {
+    width:100%;
+    height:100%;
+    margin:0;
+    overflow:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+}
+#portfolio_pdf_modal .img-mask:focus {
+    outline:none;
+}
+#portfolio_pdf_modal .pdf_viewer img {
+    display:block;
+    width:100%;
+    height:auto;
+}
+#portfolio_pdf_modal .pdf_viewer canvas {
+    display:block;
+    width:100%;
+    height:auto;
+    margin-bottom:12px;
+    background-color:#fff;
+}
+#portfolio_pdf_modal .pdf_message {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    height:100%;
+    margin:0;
+    font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size:16px;
+    color:#333;
+    text-align:center;
+}
+#portfolio_pdf_modal .pdf_message a {
+    color:#1A1A1A;
+}
+#portfolio_pdf_modal .btn-close,
+#product_detail_modal .btn-close,
+#visual_modal .btn-close {
+    position:fixed;
+    right:20px; top:20px;
+    margin:0;
+    padding:0;
+    border:0;
+    background:none;
+    line-height:0;
+    cursor:pointer;
+}
+#portfolio_pdf_modal .btn-close img,
+#product_detail_modal .btn-close img,
+#visual_modal .btn-close img {
+    width:45px;
+}
+#portfolio_pdf_modal .btn-close:focus-visible,
+#product_detail_modal .btn-close:focus-visible,
+#visual_modal .btn-close:focus-visible {
+    outline:2px solid #fff;
+    outline-offset:2px;
+}
+
+/* *** 제품 상세페이지 모달 *** */
+#product_detail_modal .contents {
+    width:calc(100% - 32px);
+    max-width:780px;
+    height:calc(100vh - 32px);
+    height:calc(100dvh - 32px);
+    border-radius:20px;
+    background-color:#f1f1f1;
+    overflow:hidden; /* 둥근 모서리 밖으로 이미지가 나오지 않게 */
+}
+#product_detail_modal .modal-backdrop.is_web .contents {
+    max-width:1280px;
+}
+/* 원본보다 크게 늘리지 않음 */
+#product_detail_modal .modal-backdrop.is_web .detail_scroll img {
+    width:auto;
+    max-width:100%;
+    margin-inline:auto;
+}
+/* Main_page_mo: 스마트폰 너비 */
+#product_detail_modal .modal-backdrop.is_web .detail_scroll img.is_mobile {
+    width:390px;
+    max-width:100%;
+}
+#product_detail_modal .detail_heading {
+    margin:0;
+    padding:clamp(40px, 4.167vw, 80px) 20px clamp(16px, 1.667vw, 32px);
+    font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size:clamp(18px, 1.667vw, 32px);
+    font-weight:600;
+    line-height:1.2;
+    letter-spacing:0.08em;
+    text-align:center;
+    text-transform:uppercase;
+    color:#1A1A1A;
+}
+#product_detail_modal .detail_scroll {
+    width:100%;
+    height:100%;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+}
+#product_detail_modal .detail_scroll::-webkit-scrollbar {
+    width:6px;
+}
+#product_detail_modal .detail_scroll::-webkit-scrollbar-track {
+    background:transparent;
+}
+#product_detail_modal .detail_scroll::-webkit-scrollbar-thumb {
+    border-radius:3px;
+    background-color:rgba(0, 0, 0, 0.3);
+}
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+    #product_detail_modal .detail_scroll {
+        scrollbar-width:thin;
+        scrollbar-color:rgba(0, 0, 0, 0.3) transparent;
+    }
+}
+#product_detail_modal .detail_scroll:focus {
+    outline:none;
+}
+#product_detail_modal .detail_scroll img {
+    display:block;
+    width:100%;
+    height:auto;
+}
+
+/* *** Visual 이미지 확대 모달 *** */
+#visual_modal .visual_full {
+    display:block;
+    width:auto;
+    height:auto;
+    max-width:calc(100vw - 32px);
+    max-height:calc(100vh - 32px);
+    max-height:calc(100dvh - 32px);
+    object-fit:contain;
+}
+/* 여러 장(data-full): 각 이미지 크기는 scripts/work.js 에서 계산 */
+#visual_modal .visual_view {
+    display:flex;
+    gap:8px;
+}
+#visual_modal .visual_view.is_multi {
+    visibility:hidden; /* 크기 계산 전 깜빡임 방지 */
+}
+#visual_modal .visual_view.is_multi.is_fit {
+    visibility:visible;
+}
+#visual_modal .visual_view.is_column {
+    flex-direction:column;
+}
+#visual_modal .visual_view.is_multi .visual_full {
+    flex:none;
+    max-width:none;
+    max-height:none;
+}
+
+/* 태블릿: 좌우 여백은 헤더와 같은 규칙 */
+@media (max-width:1023px) {
+    #work .work_inner {
+        padding-top:calc(62px + 56px);
+        padding-inline:clamp(16px, 3.9vw, 40px);
+    }
+    #work .work_category button {
+        padding-inline:6px;
+    }
+    #work .btn_pdf {
+        padding:8px clamp(20px, 2.93vw, 30px);
+    }
+    /* 열 수는 1024px 에서만 바뀜: Detail·Promotion·Visual 2열, Website 1열 */
+    #work .work_thumb,
+    #work .work_web {
+        width:100%;
+        max-width:720px;
+    }
+    #work .work_thumb {
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+        column-gap:clamp(10px, 1.6vw, 16px);
+        row-gap:clamp(36px, 3.9vw, 40px);
+    }
+    #work .work_thumb_visual {
+        row-gap:clamp(10px, 1.6vw, 16px);
+    }
+    #work .work_thumb_promo {
+        row-gap:clamp(28px, 3.1vw, 32px);
+    }
+    #work .web_list {
+        grid-template-columns:minmax(0, 1fr);
+        row-gap:clamp(36px, 3.9vw, 40px);
+    }
+}
+
+/* *** 모바일 *** */
+@media (max-width:767px) {
+    #work .work_inner {
+        padding-top:calc(84px + 16px);
+    }
+
+    #work .work_category {
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+        gap:10px;
+    }
+    #work .work_category button {
+        display:flex;
+        align-items:center;
+        height:32px;
+        padding:0 10px;
+        border:1px solid #CFCFCF;
+        border-radius:0;
+        background-color:#fff;
+        text-align:left;
+        color:#1A1A1A;
+    }
+    #work .work_category button::before,
+    #work .work_category button::after {
+        display:none;
+    }
+    #work .work_category button.active {
+        border-color:#1A1A1A;
+        background-color:#1A1A1A;
+        color:#fff;
+    }
+    #work .work_category button:focus-visible {
+        outline-offset:2px;
+    }
+    #work .work_category .en {
+        font-size:14px;
+        line-height:1;
+    }
+    #work .work_category .ko {
+        display:none;
+    }
+
+    #work .work_pdf {
+        margin-top:18px;
+    }
+    #work .btn_pdf,
+    #work .btn_pdf:hover {
+        padding:0;
+        border:0;
+        font-size:12px;
+        line-height:16px;
+    }
+
+    #work .work_thumb {
+        grid-template-columns:repeat(2, minmax(0, 1fr));
+        width:100%;
+        max-width:none;
+        column-gap:10px;
+        row-gap:36px;
+        margin-top:24px;
+    }
+    #work .work_thumb_visual {
+        row-gap:10px; /* 세로 간격 = 가로 간격 */
+    }
+    #work .work_thumb_promo {
+        row-gap:28px;
+    }
+    #work .work_thumb .thumb_tit {
+        min-height:2.6em; /* 제목 2줄 높이 확보 → 좌우 제목 줄 수가 달라도 다음 줄이 같은 높이에서 시작 */
+        margin-top:14px;
+        font-size:14px;
+        letter-spacing:-0.3px;
+    }
+    #work .work_thumb .thumb_cate {
+        margin-top:8px;
+        font-size:11px;
+    }
+
+    #work .work_web {
+        width:100%;
+        max-width:none;
+        margin-top:20px; /* 제목과 PDF 버튼이 겹치지 않게 버튼 줄 아래에서 시작 */
+    }
+    #work .web_list {
+        grid-template-columns:minmax(0, 1fr);
+        row-gap:36px;
+    }
+    #work .web_name {
+        font-size:15px;
+    }
+}
