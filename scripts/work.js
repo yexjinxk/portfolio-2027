@@ -14,6 +14,73 @@ var detailExts = ['png', 'gif'];
 // 미리보기 속도: 1초에 썸네일 너비의 몇 배만큼 흐를지
 var previewSpeed = 0.5;
 
+// 웹용 이미지 목록 (scripts/work-images.js — tools/build_web_images.py 가 생성). 없으면 원본을 번호로 찾아 표시
+var webImages = window.workImages || { folders: {}, sizes: {}, pdf: [] };
+
+// 이미지 목록을 읽는 순서대로 불러옴 — 첫 장은 우선순위 높게, 이후는 동시에 2장씩.
+// 화면(스크롤 영역)에 가까워진 이미지는 순서를 건너뛰어 바로 요청
+function OrderedLoader(imgs, root) {
+    this.imgs = imgs;
+    this.next = 0;
+    this.active = true;
+    var self = this;
+    this.onSettle = function() { self.pump(); };
+    if (root && window.IntersectionObserver) {
+        this.io = new IntersectionObserver(function(entries) {
+            $.each(entries, function(i, entry) {
+                if (entry.isIntersecting) self.load(entry.target);
+            });
+        }, { root: root, rootMargin: '100% 0px' });
+        $.each(imgs, function(i, img) { self.io.observe(img); });
+    }
+}
+OrderedLoader.prototype.load = function(img, high) {
+    if (!this.active || img.getAttribute('src')) return;
+    if (high && 'fetchPriority' in img) img.fetchPriority = 'high';
+    img.addEventListener('load', this.onSettle, { once: true });
+    img.addEventListener('error', this.onSettle, { once: true });
+    img.setAttribute('src', img.getAttribute('data-src'));
+    if (this.io) this.io.unobserve(img);
+};
+OrderedLoader.prototype.pump = function() {
+    if (!this.active) return;
+    var loading = 0;
+    $.each(this.imgs, function(i, img) {
+        if (img.getAttribute('src') && !img.complete) loading++;
+    });
+    while (loading < 2 && this.next < this.imgs.length) {
+        var img = this.imgs[this.next++];
+        if (img.getAttribute('src')) continue;
+        this.load(img);
+        loading++;
+    }
+};
+OrderedLoader.prototype.start = function() {
+    var first = this.imgs[0];
+    if (!first) return;
+    this.load(first, true);
+    // 첫 장이 대역폭을 혼자 쓰도록, 첫 장을 받은 뒤 나머지를 시작
+    if (first.complete) this.pump();
+    else first.addEventListener('load', this.onSettle, { once: true });
+};
+OrderedLoader.prototype.stop = function() {
+    this.active = false;
+    if (this.io) this.io.disconnect();
+};
+
+// 크기를 아는 이미지 — width/height 로 자리를 먼저 잡아 불러오는 동안 화면이 밀리지 않게
+function placeholderImg(src, w, h, alt) {
+    var img = document.createElement('img');
+    img.alt = alt || '';
+    img.decoding = 'async';
+    if (w && h) {
+        img.width = w;
+        img.height = h;
+    }
+    img.setAttribute('data-src', encodeURI(src));
+    return img;
+}
+
 $(document).ready(function() {
     var $category = $('#work .work_category button');
     var $thumbGrid = $('#work .work_thumb, #work .work_web');
@@ -90,13 +157,35 @@ $(document).ready(function() {
             });
     }
 
+    // PDF 가 없을 때 보여 줄 이미지: 세로로 나눈 웹용 조각(첫 조각부터 차례로), 없으면 원본 한 장
+    var pdfLoader = null;
+    function pdfImages() {
+        if ($.trim(portfolioPdfUrl)) return null;
+        if (!pdfLoader) {
+            var list = webImages.pdf.length ? webImages.pdf : [['imgs/pf04/web design.png', 1920, 16912]];
+            var imgs = $.map(list, function(t, i) {
+                return placeholderImg(t[0], t[1], t[2], '이전 디자인 포트폴리오' + (list.length > 1 ? ' ' + (i + 1) + '/' + list.length : ''));
+            });
+            $viewer.empty().append(imgs);
+            pdfLoader = new OrderedLoader(imgs, $viewer[0]);
+        }
+        return pdfLoader;
+    }
+    // 버튼에 포인터·포커스가 오면 첫 조각만 미리 요청 (누르기 전 수백 ms 를 활용)
+    $openBtn.one('pointerenter focus touchstart', function() {
+        var loader = pdfImages();
+        if (loader) loader.load(loader.imgs[0], true);
+    });
+
     var $pdfOpener = $openBtn.first();
 
     function openModal() {
         $pdfOpener = $(this).is('.btn_pdf') ? $(this) : $openBtn.first();
         scrollY = window.pageYOffset;
         $modal.show();
-        loadPdf();
+        var loader = pdfImages();
+        if (loader) loader.start();
+        else loadPdf();
         $closeBtn[0].focus({ preventScroll: true });
     }
 
@@ -155,7 +244,22 @@ $(document).ready(function() {
         return $img;
     }
 
-    // 모달과 썸네일 미리보기가 함께 사용. 모든 번호의 확인이 끝나면 resolve
+    // 웹용 목록에 있는 폴더: 정확한 파일만 크기와 함께 만들고(불러오기는 OrderedLoader), 없는 번호를 요청하지 않음
+    // forPreview: 썸네일 호버용 — 움직이는 이미지는 첫 프레임(f[4])을 먼저 보이고 축소본(f[3])은 받은 뒤 교체.
+    // 정지 이미지는 모달과 같은 파일이라 캐시를 함께 씀
+    function detailImages(folder, forPreview) {
+        var info = webImages.folders[folder];
+        if (!info) return null;
+        var list = info.files.length ? info.files : [info.thumb]; // 2번 이후가 없는 폴더는 1번을 표시
+        return $.map(list, function(f) {
+            var img = placeholderImg(folder + '/' + (forPreview && f[4] ? f[4] : f[0]), f[1], f[2]);
+            if (forPreview && f[3]) img.setAttribute('data-anim', encodeURI(folder + '/' + f[3]));
+            return img;
+        });
+    }
+    var detailLoader = null;
+
+    // 웹용 목록이 없는 폴더(원본 경로): 번호를 차례로 시도. 모든 번호의 확인이 끝나면 resolve
     function fillDetailList($box, folder) {
         var total = detailLast - detailFirst + 1;
         var settled = 0;
@@ -184,7 +288,9 @@ $(document).ready(function() {
                 $box.append($('<p class="detail_heading"></p>').text($.trim(item.slice(1)).toUpperCase()));
                 return;
             }
-            var $img = $('<img alt="">').on('error', function() { $(this).remove(); });
+            var size = webImages.sizes[item] || [];
+            var $img = $('<img alt="" decoding="async">').on('error', function() { $(this).remove(); });
+            if (size[0]) $img.attr({ width: size[0], height: size[1] });
             if (/_mo\.[a-z]+$/i.test(item)) $img.addClass('is_mobile'); // Main_page_mo 는 폰 너비로 표시
             $box.append($img.attr('src', encodeURI(item)));
         });
@@ -197,7 +303,14 @@ $(document).ready(function() {
         detailScrollY = window.pageYOffset;
         if (folder !== detailFolder) {
             detailFolder = folder;
+            if (detailLoader) detailLoader.stop();
+            detailLoader = null;
+            var listed = images ? null : detailImages(folder);
             if (images) fillImageList($detailScroll, images.split(/\s*,\s*/));
+            else if (listed) {
+                $detailScroll.empty().append(listed);
+                detailLoader = new OrderedLoader(listed, $detailScroll[0]);
+            }
             else fillDetailList($detailScroll, folder);
         }
         $detail.toggleClass('is_web', !!images);
@@ -205,6 +318,7 @@ $(document).ready(function() {
         $detail.attr('aria-label', $(this).children('img').attr('alt') + ' 상세페이지');
         $detail.show();
         $detailScroll.scrollTop(0);
+        if (detailLoader) detailLoader.start();
         $detailClose[0].focus({ preventScroll: true });
     }
 
@@ -318,18 +432,100 @@ $(document).ready(function() {
     var $previewBtn = $();
     var previewFrame = 0;
 
-    function previewTrack($btn) {
-        var $track = $btn.data('previewTrack');
-        if (!$track) {
-            $track = $('<span class="thumb_preview_track"></span>');
-            $btn.append($('<span class="thumb_preview" aria-hidden="true"></span>').append($track));
-            $btn.data('previewTrack', $track);
-            $btn.data('previewReady', fillDetailList($track, $btn.data('folder')));
+    // 카드별 미리보기 상태 — 트랙과 이미지는 처음 호버한 카드에서 한 번만 만들고, 불러오기는 스크롤 위치에 맞춰 조금씩
+    function previewState($btn) {
+        var state = $btn.data('preview');
+        if (state) return state;
+        var folder = $btn.data('folder');
+        var $track = $('<span class="thumb_preview_track"></span>');
+        $btn.append($('<span class="thumb_preview" aria-hidden="true"></span>').append($track));
+        var imgs = detailImages(folder, true);
+        state = { track: $track[0], imgs: imgs, ready: [], legacy: !imgs };
+        if (imgs) {
+            $track.append(imgs);
+            state.anims = [];
+            $.each(imgs, function(i, img) {
+                img.addEventListener('load', function() {
+                    // 디코딩이 끝난 이미지만 화면에 들이므로 스크롤 도중 디코딩 때문에 멈추지 않음
+                    var mark = function() {
+                        if (!img.getAttribute('src')) return;
+                        state.ready[i] = true;
+                        loadAnim(state, img);
+                    };
+                    if (img.decode) img.decode().then(mark, mark);
+                    else mark();
+                });
+                img.addEventListener('error', function() {
+                    if (!img.getAttribute('src')) return; // 호버를 떠나 요청을 취소한 경우
+                    img.style.display = 'none';
+                    state.ready[i] = true;
+                    state.width = 0; // 위치 다시 계산
+                });
+            });
+        } else {
+            state.allSettled = false;
+            fillDetailList($track, folder).then(function() { state.allSettled = true; });
         }
-        return $track;
+        $btn.data('preview', state);
+        return state;
     }
 
-    // 앞에서부터 연속으로 불러온 이미지까지만 스크롤 (늦게 불러온 중간 이미지 때문에 화면이 튀지 않게)
+    // 첫 프레임이 보인 뒤 움직이는 축소본을 따로 받아, 디코딩까지 끝나면 같은 자리에서 교체 (크기가 같아 화면이 밀리지 않음)
+    function loadAnim(state, img) {
+        var anim = img.getAttribute('data-anim');
+        if (!anim || img.getAttribute('src') === anim || img.__anim) return;
+        var pre = new Image();
+        img.__anim = pre;
+        state.anims.push(pre);
+        pre.onload = function() {
+            var swap = function() {
+                img.__anim = null;
+                if ($previewBtn.data('preview') === state) img.setAttribute('src', anim);
+            };
+            if (pre.decode) pre.decode().then(swap, swap);
+            else swap();
+        };
+        pre.onerror = function() { img.__anim = null; };
+        pre.src = anim;
+    }
+
+    // 이미지 크기(width/height 속성)로 각 이미지의 위치를 계산 — 매 프레임 레이아웃을 읽지 않음
+    function previewLayout(state, width) {
+        var y = 0;
+        state.tops = [];
+        $.each(state.imgs, function(i, img) {
+            state.tops[i] = y;
+            if (img.style.display !== 'none') y += width * img.getAttribute('height') / img.getAttribute('width');
+        });
+        state.total = y;
+        state.width = width;
+    }
+
+    // 앞에서부터 연속으로 준비된 이미지의 끝까지만 스크롤 (늦게 받은 중간 이미지 때문에 화면이 튀지 않게)
+    function previewReadyEnd(state) {
+        for (var i = 0; i < state.imgs.length; i++) {
+            if (!state.ready[i]) return state.tops[i];
+        }
+        return state.total;
+    }
+
+    // 지금 보이는 곳에서 upto(px) 아래까지의 이미지만 순서대로 요청, 동시에 2장까지
+    function previewLoad(state, upto) {
+        var loading = 0;
+        $.each(state.imgs, function(i, img) {
+            if (img.getAttribute('src') && !state.ready[i]) loading++;
+        });
+        for (var i = 0; i < state.imgs.length && loading < 2; i++) {
+            if (state.tops[i] > upto) break;
+            var img = state.imgs[i];
+            if (img.getAttribute('src')) continue;
+            if (i === 0 && 'fetchPriority' in img) img.fetchPriority = 'high';
+            img.setAttribute('src', img.getAttribute('data-src'));
+            loading++;
+        }
+    }
+
+    // 원본 경로 폴더(웹용 목록 없음): 불러온 이미지의 실제 위치로 계산
     function previewLimit(track) {
         var imgs = track.children;
         for (var i = 0; i < imgs.length; i++) {
@@ -342,26 +538,44 @@ $(document).ready(function() {
         if ($detail.is(':visible')) return;
         stopPreview();
         $previewBtn = $btn;
-        var $track = previewTrack($btn);
-        var track = $track[0];
+        var state = previewState($btn);
+        var track = state.track;
         var box = $btn[0];
-        var allSettled = false;
+        var boxW = box.clientWidth;
+        var boxH = box.clientHeight;
         var offset = 0;
         var last = 0;
 
-        $btn.data('previewReady').then(function() { allSettled = true; });
-        $track.css('transform', 'translate3d(0, 0, 0)');
+        track.style.transform = 'translate3d(0, 0, 0)';
+        if (!state.legacy) {
+            // 지난 호버에서 취소된 움직이는 축소본을 다시 요청
+            $.each(state.imgs, function(i, img) { if (state.ready[i]) loadAnim(state, img); });
+        }
 
         function step(now) {
-            if (!$previewBtn.is($btn)) return;
-            var first = track.children[0];
-            if (first && first.complete && first.naturalWidth) {
+            if ($previewBtn[0] !== box) return;
+            var firstReady, end, total, done;
+            if (state.legacy) {
+                var first = track.children[0];
+                firstReady = first && first.complete && first.naturalWidth;
+                end = previewLimit(track);
+                total = track.offsetHeight;
+                done = state.allSettled;
+            } else {
+                if (state.width !== boxW) previewLayout(state, boxW);
+                previewLoad(state, offset + boxH * 3);
+                firstReady = state.ready[0] === true;
+                end = previewReadyEnd(state);
+                total = state.total;
+                done = end >= total;
+            }
+            if (firstReady) {
                 $btn.addClass('is_preview');
                 var dt = last ? Math.min(now - last, 100) / 1000 : 0;
-                var max = Math.max(0, previewLimit(track) - box.clientHeight);
-                offset = Math.min(offset + box.clientWidth * previewSpeed * dt, max);
+                var max = Math.max(0, end - boxH);
+                offset = Math.min(offset + boxW * previewSpeed * dt, max);
                 track.style.transform = 'translate3d(0, ' + (-offset) + 'px, 0)';
-                if (allSettled && offset >= Math.max(0, track.offsetHeight - box.clientHeight)) return;
+                if (done && offset >= Math.max(0, total - boxH)) return;
             }
             last = now;
             previewFrame = requestAnimationFrame(step);
@@ -371,29 +585,62 @@ $(document).ready(function() {
 
     function stopPreview() {
         cancelAnimationFrame(previewFrame);
-        if ($previewBtn.length) $previewBtn.removeClass('is_preview');
+        if ($previewBtn.length) {
+            $previewBtn.removeClass('is_preview');
+            // 아직 받는 중인 이미지는 요청을 취소 — 빠르게 여러 카드를 지나가도 다음 카드가 대역폭을 기다리지 않게
+            var state = $previewBtn.data('preview');
+            if (state && state.imgs) {
+                $.each(state.imgs, function(i, img) {
+                    if (img.getAttribute('src') && !img.complete) img.removeAttribute('src');
+                    if (img.__anim) {
+                        img.__anim.onload = img.__anim.onerror = null;
+                        img.__anim.src = ''; // 받는 중인 움직이는 축소본도 취소
+                        img.__anim = null;
+                    }
+                });
+                state.anims = [];
+            }
+        }
         $previewBtn = $();
     }
 
     /* Website 썸네일 호버 스크롤 — 프레임은 고정, 이미지만 이동 */
     var webReturnTime = 0.6; // 맨 위로 돌아오는 시간(초)
     var webScrollSlow = 1.3; // Detail Page 미리보기보다 30% 느리게
+    var $webBtn = $('#work .web_btn');
 
     function webScroll($btn, toBottom) {
         var img = $btn.children('img')[0];
         if (!img || $btn.hasClass('is_contain')) return;
-        var distance = Math.max(0, img.offsetHeight - $btn[0].clientHeight);
-        if (toBottom && distance < 1) return;
-        var duration = toBottom ? distance / ($btn[0].clientWidth * previewSpeed) * webScrollSlow : webReturnTime;
-        img.style.transition = 'transform ' + duration + 's ' + (toBottom ? 'linear' : 'ease');
-        img.style.transform = 'translate3d(0, ' + (toBottom ? -distance : 0) + 'px, 0)';
+        if (toBottom) {
+            // 포인터가 올라간 카드만 움직이게 — 다른 카드는 돌아가는 중이어도 바로 제자리로
+            $webBtn.not($btn).children('img').css({ transition: 'none', transform: '' });
+            if (!img.complete || !img.naturalWidth) {
+                $(img).one('load', function() { if ($btn.data('hover')) webScroll($btn, true); });
+                return;
+            }
+        }
+        var go = function() {
+            if (toBottom && !$btn.data('hover')) return;
+            var distance = Math.max(0, img.offsetHeight - $btn[0].clientHeight);
+            if (toBottom && distance < 1) return;
+            var duration = toBottom ? distance / ($btn[0].clientWidth * previewSpeed) * webScrollSlow : webReturnTime;
+            img.style.transition = 'transform ' + duration + 's ' + (toBottom ? 'linear' : 'ease');
+            img.style.transform = 'translate3d(0, ' + (toBottom ? -distance : 0) + 'px, 0)';
+        };
+        // 디코딩을 마친 뒤 출발 — 시작 순간 멈칫하지 않게
+        if (toBottom && img.decode) img.decode().then(go, go);
+        else go();
     }
 
     if (!previewReduce) {
-        $('#work .web_btn').on('pointerenter', function(e) {
-            if (canHoverScroll(e)) webScroll($(this), true);
+        $webBtn.on('pointerenter', function(e) {
+            if (!canHoverScroll(e)) return;
+            $(this).data('hover', true);
+            webScroll($(this), true);
         });
-        $('#work .web_btn').on('pointerleave', function() {
+        $webBtn.on('pointerleave', function() {
+            $(this).data('hover', false);
             webScroll($(this), false);
         });
     }
